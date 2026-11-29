@@ -133,3 +133,13 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: simple-icons/${{ matrix.repository }}
         run: gh workflow run auto-release.yml
+  cdn:
+    name: Trigger simple-icons-cdn
+    needs: [npm, github]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Dispatch the CDN release workflow
+        env:
+          GH_TOKEN: ${{ secrets.SIMPLE_ICONS_CDN_AUTO_RELEASE_TOKEN }}
+        run: gh workflow run auto-release.yml --repo LitoMore/simple-icons-cdn --ref main
