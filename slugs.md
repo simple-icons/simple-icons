@@ -73,6 +73,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Agent Skills` | `agentskills` |
 | `Agora` | `agora` |
 | `AI Dungeon` | `aidungeon` |
+| `AI SDK` | `aisdk` |
 | `AIB` | `aib` |
 | `AIOHTTP` | `aiohttp` |
 | `Aiqfome` | `aiqfome` |
@@ -420,6 +421,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Bricks` | `bricks` |
 | `British Airways` | `britishairways` |
 | `Broadcom` | `broadcom` |
+| `Browserslist` | `browserslist` |
 | `Bruno` | `bruno` |
 | `BSD` | `bsd` |
 | `bspwm` | `bspwm` |
@@ -927,6 +929,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Etihad Airways` | `etihadairways` |
 | `Etsy` | `etsy` |
 | `European Union` | `europeanunion` |
+| `eve` | `eve` |
 | `Event Store` | `eventstore` |
 | `Evernote` | `evernote` |
 | `Every.org` | `everydotorg` |
@@ -2149,6 +2152,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `OpenTUI` | `opentui` |
 | `Openverse` | `openverse` |
 | `OpenVPN` | `openvpn` |
+| `OpenVSX` | `openvsx` |
 | `OpenWrt` | `openwrt` |
 | `OpenZeppelin` | `openzeppelin` |
 | `OpenZFS` | `openzfs` |
