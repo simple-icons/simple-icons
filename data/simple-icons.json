@@ -4537,8 +4537,9 @@
 	},
 	{
 		"title": "Docker",
-		"hex": "2496ED",
-		"source": "https://www.docker.com/company/newsroom/media-resources"
+		"hex": "6172FF",
+		"source": "https://www.docker.com/company/newsroom/media-resources/",
+		"guidelines": "https://www.docker.com/company/newsroom/media-resources/"
 	},
 	{
 		"title": "Docs.rs",
@@ -12304,6 +12305,11 @@
 		"hex": "EA7E20",
 		"source": "https://openvpn.net",
 		"guidelines": "https://openvpn.net/legal"
+	},
+	{
+		"title": "OpenVSX",
+		"hex": "8B1FD6",
+		"source": "https://open-vsx.org"
 	},
 	{
 		"title": "OpenWrt",
