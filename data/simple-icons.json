@@ -2382,6 +2382,11 @@
 		"guidelines": "https://brave.com/brave-branding-assets"
 	},
 	{
+		"title": "Brave Origin",
+		"hex": "000000",
+		"source": "https://brave.com/origin/"
+	},
+	{
 		"title": "Breaker",
 		"hex": "003DAD",
 		"source": "https://www.breaker.audio/i/brand"
@@ -4537,8 +4542,9 @@
 	},
 	{
 		"title": "Docker",
-		"hex": "2496ED",
-		"source": "https://www.docker.com/company/newsroom/media-resources"
+		"hex": "6172FF",
+		"source": "https://www.docker.com/company/newsroom/media-resources/",
+		"guidelines": "https://www.docker.com/company/newsroom/media-resources/"
 	},
 	{
 		"title": "Docs.rs",
