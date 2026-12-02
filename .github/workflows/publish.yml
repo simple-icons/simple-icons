@@ -118,7 +118,6 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The current simpleicons.org website is maintained at https://github.com/LitoMore/simpleicons.org.
         repository:
           [simple-icons-font, simple-icons-website-rs, simpleicons.org]
     steps:
