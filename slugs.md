@@ -73,6 +73,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Agent Skills` | `agentskills` |
 | `Agora` | `agora` |
 | `AI Dungeon` | `aidungeon` |
+| `AI SDK` | `aisdk` |
 | `AIB` | `aib` |
 | `AIOHTTP` | `aiohttp` |
 | `Aiqfome` | `aiqfome` |
@@ -243,6 +244,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `asciinema` | `asciinema` |
 | `ASDA` | `asda` |
 | `Aseprite` | `aseprite` |
+| `Aspire` | `aspire` |
 | `AssemblyScript` | `assemblyscript` |
 | `Asterisk` | `asterisk` |
 | `Aston Martin` | `astonmartin` |
@@ -412,6 +414,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Brandfetch` | `brandfetch` |
 | `Brandfolder` | `brandfolder` |
 | `Brave` | `brave` |
+| `Brave Origin` | `braveorigin` |
 | `Breaker` | `breaker` |
 | `Brenntag` | `brenntag` |
 | `Brevo` | `brevo` |
@@ -419,6 +422,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Bricks` | `bricks` |
 | `British Airways` | `britishairways` |
 | `Broadcom` | `broadcom` |
+| `Browserslist` | `browserslist` |
 | `Bruno` | `bruno` |
 | `BSD` | `bsd` |
 | `bspwm` | `bspwm` |
@@ -926,6 +930,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Etihad Airways` | `etihadairways` |
 | `Etsy` | `etsy` |
 | `European Union` | `europeanunion` |
+| `eve` | `eve` |
 | `Event Store` | `eventstore` |
 | `Evernote` | `evernote` |
 | `Every.org` | `everydotorg` |
@@ -1289,6 +1294,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Handshake` | `handshake` |
 | `Handshake` | `handshake_protocol` |
 | `HappyCow` | `happycow` |
+| `HAProxy` | `haproxy` |
 | `Harbor` | `harbor` |
 | `HarmonyOS` | `harmonyos` |
 | `Hashcat` | `hashcat` |
@@ -1587,6 +1593,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Kirby` | `kirby` |
 | `Kit` | `kit` |
 | `Kitsu` | `kitsu` |
+| `kitty` | `kitty` |
 | `Kiwix` | `kiwix` |
 | `Klarna` | `klarna` |
 | `Kleinanzeigen` | `kleinanzeigen` |
@@ -1993,6 +2000,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Nette` | `nette` |
 | `Netto` | `netto` |
 | `Neutralinojs` | `neutralinojs` |
+| `New API` | `newapi` |
 | `New Balance` | `newbalance` |
 | `New Japan Pro-Wrestling` | `newjapanprowrestling` |
 | `New Relic` | `newrelic` |
@@ -2075,6 +2083,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Obsidian` | `obsidian` |
 | `Obtainium` | `obtainium` |
 | `OCaml` | `ocaml` |
+| `OceanBase` | `oceanbase` |
 | `OCLC` | `oclc` |
 | `oclif` | `oclif` |
 | `Octane Render` | `octanerender` |
@@ -2144,6 +2153,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `OpenTUI` | `opentui` |
 | `Openverse` | `openverse` |
 | `OpenVPN` | `openvpn` |
+| `OpenVSX` | `openvsx` |
 | `OpenWrt` | `openwrt` |
 | `OpenZeppelin` | `openzeppelin` |
 | `OpenZFS` | `openzfs` |
@@ -3083,6 +3093,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `TRAE` | `trae` |
 | `Traefik Mesh` | `traefikmesh` |
 | `Traefik Proxy` | `traefikproxy` |
+| `Traffic.cv` | `trafficdotcv` |
 | `Trailforks` | `trailforks` |
 | `TrainerRoad` | `trainerroad` |
 | `Trakt` | `trakt` |
@@ -3447,6 +3458,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Zenn` | `zenn` |
 | `Zenodo` | `zenodo` |
 | `Zensar` | `zensar` |
+| `Zensical` | `zensical` |
 | `Zerodha` | `zerodha` |
 | `ZeroTier` | `zerotier` |
 | `Zettlr` | `zettlr` |
@@ -3456,6 +3468,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Zigbee2MQTT` | `zigbee2mqtt` |
 | `Ziggo` | `ziggo` |
 | `Zilch` | `zilch` |
+| `Zilliz` | `zilliz` |
 | `Zillow` | `zillow` |
 | `ZincSearch` | `zincsearch` |
 | `Zingat` | `zingat` |

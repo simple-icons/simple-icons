@@ -382,6 +382,12 @@
 		"source": "https://commons.wikimedia.org/wiki/File:AI_Dungeon_Logo.png"
 	},
 	{
+		"title": "AI SDK",
+		"hex": "000000",
+		"source": "https://vercel.com/geist/brands#ai-sdk",
+		"guidelines": "https://vercel.com/legal/terms"
+	},
+	{
 		"title": "AIB",
 		"hex": "7F2B7B",
 		"source": "https://aib.ie",
@@ -1447,6 +1453,15 @@
 		"source": "https://www.aseprite.org"
 	},
 	{
+		"title": "Aspire",
+		"hex": "7455DD",
+		"source": "https://github.com/microsoft/aspire-brand/blob/f9eb464dec47870de23d55dd7b3c00d39122813d/logo/developer-tools/aspire-plain.svg",
+		"guidelines": "https://github.com/microsoft/aspire-brand/tree/main/logo/developer-tools#developer-icon-usage-permission",
+		"license": {
+			"type": "CC0-1.0"
+		}
+	},
+	{
 		"title": "AssemblyScript",
 		"hex": "007ACC",
 		"source": "https://www.assemblyscript.org"
@@ -1671,7 +1686,7 @@
 	},
 	{
 		"title": "Await",
-		"hex": "7858F5",
+		"hex": "9973FF",
 		"source": "https://awaitwidget.com"
 	},
 	{
@@ -2367,6 +2382,11 @@
 		"guidelines": "https://brave.com/brave-branding-assets"
 	},
 	{
+		"title": "Brave Origin",
+		"hex": "000000",
+		"source": "https://brave.com/origin/"
+	},
+	{
 		"title": "Breaker",
 		"hex": "003DAD",
 		"source": "https://www.breaker.audio/i/brand"
@@ -2403,6 +2423,14 @@
 		"license": {
 			"type": "custom",
 			"url": "https://logorequest.broadcom.com/Home.aspx"
+		}
+	},
+	{
+		"title": "Browserslist",
+		"hex": "FFD539",
+		"source": "https://github.com/browserslist/browsersl.ist/blob/067a07ccb0ed6e93b9a09746f0cc14ce04ee3fd1/client/public/logo.svg",
+		"license": {
+			"type": "MIT"
 		}
 	},
 	{
@@ -4514,8 +4542,9 @@
 	},
 	{
 		"title": "Docker",
-		"hex": "2496ED",
-		"source": "https://www.docker.com/company/newsroom/media-resources"
+		"hex": "6172FF",
+		"source": "https://www.docker.com/company/newsroom/media-resources/",
+		"guidelines": "https://www.docker.com/company/newsroom/media-resources/"
 	},
 	{
 		"title": "Docs.rs",
@@ -5002,8 +5031,9 @@
 	},
 	{
 		"title": "Elixir",
-		"hex": "4B275F",
-		"source": "https://github.com/elixir-lang/elixir-lang.github.com/tree/031746384ee23b9be19298c92a9699c56cc05845/images/logo"
+		"hex": "8847B9",
+		"source": "https://github.com/elixir-lang/elixir-lang.github.com/tree/031746384ee23b9be19298c92a9699c56cc05845/images/logo",
+		"guidelines": "https://elixir-lang.org/trademarks/"
 	},
 	{
 		"title": "Elk",
@@ -5210,6 +5240,12 @@
 				"EU"
 			]
 		}
+	},
+	{
+		"title": "eve",
+		"hex": "000000",
+		"source": "https://vercel.com/geist/brands#eve",
+		"guidelines": "https://vercel.com/legal/terms"
 	},
 	{
 		"title": "Event Store",
@@ -7308,6 +7344,11 @@
 		"source": "https://www.happycow.net/press-kits"
 	},
 	{
+		"title": "HAProxy",
+		"hex": "169BD6",
+		"source": "https://github.com/simple-icons/simple-icons/pull/15025#issuecomment-5835041111"
+	},
+	{
 		"title": "Harbor",
 		"hex": "60B932",
 		"source": "https://github.com/cncf/artwork/blob/ff2b2b5216e22f001ddd444ca580c484dd10302e/projects/harbor/icon/black/harbor-icon-black.svg",
@@ -9040,6 +9081,14 @@
 		"source": "https://kitsu.io"
 	},
 	{
+		"title": "kitty",
+		"hex": "000000",
+		"source": "https://sw.kovidgoyal.net/kitty",
+		"license": {
+			"type": "GPL-3.0-only"
+		}
+	},
+	{
 		"title": "Kiwix",
 		"hex": "000000",
 		"source": "https://wiki.kiwix.org/wiki/Logo",
@@ -10248,8 +10297,8 @@
 	},
 	{
 		"title": "Marko",
-		"hex": "2596BE",
-		"source": "https://github.com/marko-js/website/blob/c03b8229e8fe8e01fde6c0772bc1cb0ceae9be05/src/logos/marko.svg"
+		"hex": "CC0067",
+		"source": "https://github.com/marko-js/website/blob/c6f06d9dcda664895c4699023d30dfa54816f87b/public/assets/logomark-black.svg"
 	},
 	{
 		"title": "Marriott",
@@ -11123,8 +11172,9 @@
 	},
 	{
 		"title": "n8n",
-		"hex": "EA4B71",
-		"source": "https://n8n.io/press"
+		"hex": "FF91AC",
+		"source": "https://guidelines.n8n.design/logo",
+		"guidelines": "https://guidelines.n8n.design"
 	},
 	{
 		"title": "Namebase",
@@ -11341,18 +11391,9 @@
 	},
 	{
 		"title": "Netlify",
-		"hex": "00C7B7",
-		"source": "https://www.netlify.com/press/",
-		"guidelines": "https://www.netlify.com/press/",
-		"aliases": {
-			"dup": [
-				{
-					"title": "Netlify CMS",
-					"hex": "C9FA4B",
-					"source": "https://www.netlifycms.org"
-				}
-			]
-		}
+		"hex": "000000",
+		"source": "https://www.netlify.com/about/#brand-assets",
+		"guidelines": "https://www.netlify.com/about/#brand-assets"
 	},
 	{
 		"title": "Nette",
@@ -11369,6 +11410,11 @@
 		"title": "Neutralinojs",
 		"hex": "F89901",
 		"source": "https://github.com/neutralinojs/design-guide/blob/52a7232598ff22cddd810a3079e09a2cc2892609/logo/neutralinojs_logo_vector.svg"
+	},
+	{
+		"title": "New API",
+		"hex": "A39AE6",
+		"source": "https://www.newapi.ai"
 	},
 	{
 		"title": "New Balance",
@@ -11790,8 +11836,9 @@
 	},
 	{
 		"title": "Nx",
-		"hex": "143055",
-		"source": "https://nx.dev"
+		"hex": "0C0C0D",
+		"source": "https://nx.dev/brands",
+		"guidelines": "https://nx.dev/brands"
 	},
 	{
 		"title": "NXP",
@@ -11856,6 +11903,12 @@
 		"license": {
 			"type": "Unlicense"
 		}
+	},
+	{
+		"title": "OceanBase",
+		"hex": "0181FD",
+		"source": "https://github.com/oceanbase/oceanbase/blob/9098aa6be373240e180ec628a886f39ad0047b7c/images/logo.svg",
+		"guidelines": "https://en.oceanbase.com/legal/service-agreement"
 	},
 	{
 		"title": "OCLC",
@@ -12268,6 +12321,11 @@
 		"hex": "EA7E20",
 		"source": "https://openvpn.net",
 		"guidelines": "https://openvpn.net/legal"
+	},
+	{
+		"title": "OpenVSX",
+		"hex": "8B1FD6",
+		"source": "https://open-vsx.org"
 	},
 	{
 		"title": "OpenWrt",
@@ -17570,6 +17628,12 @@
 		"source": "https://traefik.io/traefik"
 	},
 	{
+		"title": "Traffic.cv",
+		"hex": "635BFF",
+		"source": "https://traffic.cv/logo.svg",
+		"guidelines": "https://traffic.cv/terms-of-service"
+	},
+	{
 		"title": "Trailforks",
 		"hex": "FFCD00",
 		"source": "https://www.trailforks.com/about/graphics",
@@ -19676,6 +19740,12 @@
 		"title": "Zilch",
 		"hex": "00D287",
 		"source": "https://www.zilch.com"
+	},
+	{
+		"title": "Zilliz",
+		"hex": "2858FF",
+		"source": "https://zilliz.com",
+		"guidelines": "https://zilliz.com/legal/terms-of-service"
 	},
 	{
 		"title": "Zillow",
