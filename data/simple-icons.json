@@ -854,7 +854,7 @@
 	},
 	{
 		"title": "Apache",
-		"hex": "D22128",
+		"hex": "7C297D",
 		"source": "https://www.apache.org/foundation/press/kit",
 		"guidelines": "https://www.apache.org/foundation/marks",
 		"license": {
@@ -2380,6 +2380,11 @@
 		"hex": "FB542B",
 		"source": "https://brave.com/brave-branding-assets",
 		"guidelines": "https://brave.com/brave-branding-assets"
+	},
+	{
+		"title": "Brave Origin",
+		"hex": "000000",
+		"source": "https://brave.com/origin/"
 	},
 	{
 		"title": "Breaker",
@@ -16960,8 +16965,9 @@
 	{
 		"title": "Tata Consultancy Services",
 		"slug": "tcs",
-		"hex": "EE3984",
-		"source": "https://www.tcs.com",
+		"hex": "000000",
+		"source": "https://www.tcs.com/who-we-are/tcs-brand/tcs-logo",
+		"guidelines": "https://www.tcs.com/who-we-are/tcs-brand/tcs-logo",
 		"aliases": {
 			"aka": [
 				"TCS"

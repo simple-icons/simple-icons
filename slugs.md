@@ -414,6 +414,7 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Brandfetch` | `brandfetch` |
 | `Brandfolder` | `brandfolder` |
 | `Brave` | `brave` |
+| `Brave Origin` | `braveorigin` |
 | `Breaker` | `breaker` |
 | `Brenntag` | `brenntag` |
 | `Brevo` | `brevo` |
