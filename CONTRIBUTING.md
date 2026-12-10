@@ -133,6 +133,14 @@ If all else fails, though, feel free to make a good case for the popularity of t
 > [!NOTE]\
 > All metrics & cut-offs above are subject to ongoing review and potential change. These current metrics were devised in order to no longer rely on GitHub stars as an indication of a project's popularity. But, for projects that only exist on GitHub, we do still need some way of assessing their popularity so, until we can come up with a better way to do so, we have kept stars for the time being but will not be putting as much weight on them as in the past. If you know of a better way of assessing the popularity of a GitHub project then please create an issue for discussion.
 
+### Checking Brand Permissions
+
+Before requesting, adding, or updating an icon, search the brand's official website or repository for its terms of service, trademark guidelines, and any license covering the logo. Check whether Simple Icons can include, modify, and redistribute the logo.
+
+If you can't find applicable terms or the terms are unclear, describe which sources you checked and what remains uncertain in your issue or pull request.
+
+If you use an AI assistant, verify its findings against the official sources. For help finding and assessing the applicable terms, use the [`simple-icons-tos-review` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-tos-review/SKILL.md).
+
 ### Opening an Issue
 
 When submitting a request for a new or updated icon include helpful information such as:
@@ -143,6 +151,8 @@ When submitting a request for a new or updated icon include helpful information 
 
 - **Issue Body:** Links to official sources for the brand's icon and colors (e.g. media kits, brand guidelines, SVG files, etc.)
 
+- **Terms of Service:** Link to the relevant section or paragraph where possible.
+
 If you have an affiliation to the brand you are requesting that allows you to speak on their behalf then please disclose that in your issue as it can help speed up our research process.
 
 Don't submit multiple requests in one issue. If you want to request multiple icons, please create a separate issue for each one.
@@ -151,6 +161,8 @@ Don't submit multiple requests in one issue. If you want to request multiple ico
 
 > [!NOTE]\
 > If you decide to add an icon without requesting it first, the requirements above still apply.
+
+Review the [brand's permissions](#checking-brand-permissions) before preparing your pull request, even if the linked issue provides no terms.
 
 ### 1. Identify Official Logos and Colors
 
@@ -473,6 +485,8 @@ Old names may be retained indefinitely, but can be removed at any time, ideally 
 ### 8. Create a Pull Request
 
 Once you've completed the previous steps, create a pull request to merge your edits into the _develop_ branch. You can run `npm run lint` to check if there are any issues you still need to address.
+
+In the **Terms of Service link** field, link to the relevant section or paragraph where possible.
 
 If you have an affiliation to the brand you are contributing that allows you to speak on their behalf then please disclose that in your pull request as it can help speed up our research and review processes.
 
