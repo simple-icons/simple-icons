@@ -34,6 +34,8 @@ jobs:
     permissions:
       contents: read
       id-token: write # for OIDC authentication
+    outputs:
+      version: ${{ steps.get-version.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -109,9 +111,26 @@ jobs:
           DISCORD_RELEASES_ROLE_ID: ${{ secrets.DISCORD_RELEASES_ROLE_ID }}
           DISCORD_RELEASES_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASES_WEBHOOK_URL }}
         continue-on-error: true
+  check-npm:
+    name: Check npm availability
+    needs: [npm, github]
+    # The environment's wait timer delays this check while npm scans the release.
+    environment: npm-availability
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Verify the latest npm version
+        env:
+          EXPECTED_VERSION: ${{ needs.npm.outputs.version }}
+        run: |
+          latest=$(npm view simple-icons@latest version --prefer-online --registry=https://registry.npmjs.org)
+          if [ "$latest" != "$EXPECTED_VERSION" ]; then
+            echo "::error::Expected simple-icons@$EXPECTED_VERSION, but npm latest is $latest."
+            exit 1
+          fi
   downstream:
     name: Trigger ${{ matrix.repository }}
-    needs: [npm, github]
+    needs: check-npm
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -134,7 +153,7 @@ jobs:
         run: gh workflow run auto-release.yml
   cdn:
     name: Trigger simple-icons-cdn
-    needs: [npm, github]
+    needs: check-npm
     runs-on: ubuntu-latest
     permissions: {}
     steps:
