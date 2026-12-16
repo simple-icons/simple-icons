@@ -364,6 +364,8 @@ You can use `npm run add-icon-data` to add metadata via a CLI prompt.
 
 Make sure the icon is added in alphabetical order. If you're in doubt, you can always run `npm run ourlint` - this will tell you if any of the JSON data is in the wrong order.
 
+You can also use the [`simple-icons-icon-review` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-icon-review/SKILL.md) to verify the icon's metadata, including the source URL and brand color.
+
 #### Optional Data
 
 Additionally, each icon in the `data/simple-icons.json` file may be given any of the following optional values:
