@@ -490,6 +490,8 @@ Old names may be retained indefinitely, but can be removed at any time, ideally 
 
 Once you've completed the previous steps, create a pull request to merge your edits into the _develop_ branch. You can run `npm run lint` to check if there are any issues you still need to address.
 
+Before opening your pull request, you can use the [`simple-icons-icon-review` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-icon-review/SKILL.md) with your AI assistant to compare your local SVG with the brand's official logo and check the icon's size and centering. Review the results yourself and disclose any AI assistance in your pull request per our [AI Usage Policy](#ai-usage-policy).
+
 In the **Terms of Service link** field, link to the relevant section or paragraph where possible.
 
 If you have an affiliation to the brand you are contributing that allows you to speak on their behalf then please disclose that in your pull request as it can help speed up our research and review processes.
