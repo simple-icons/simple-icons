@@ -290,6 +290,8 @@ The final icon should:
 - Not contain extraneous attributes.
   - This includes: `width`, `height`, `fill`, `stroke`, `clip`, `font`, etc.
 
+If you use an AI assistant, you can use the [`simple-icons-icon-review` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-icon-review/SKILL.md) to compare your local SVG with the brand's official logo and check for differences in shape, size, and centering. Always verify the results yourself and follow our [AI Usage Policy](#ai-usage-policy).
+
 Here is the svg for the Adobe Photoshop icon as an example:
 
 ```svg
@@ -489,8 +491,6 @@ Old names may be retained indefinitely, but can be removed at any time, ideally 
 ### 8. Create a Pull Request
 
 Once you've completed the previous steps, create a pull request to merge your edits into the _develop_ branch. You can run `npm run lint` to check if there are any issues you still need to address.
-
-Before opening your pull request, you can use the [`simple-icons-icon-review` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-icon-review/SKILL.md) with your AI assistant to compare your local SVG with the brand's official logo and check the icon's size and centering. Review the results yourself and disclose any AI assistance in your pull request per our [AI Usage Policy](#ai-usage-policy).
 
 In the **Terms of Service link** field, link to the relevant section or paragraph where possible.
 
