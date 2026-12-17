@@ -224,7 +224,9 @@ Using your preferred tool you should:
 
 Some icons can't be easily converted to a monochromatic version due to colour changes, shadows, or other effects. For such cases, the addition of gaps is the recommended approach, with a preferred width of 0.5px. In some situations, a different gap may be required, but that will be determined on a per-case basis.
 
-For a quick preview, you can convert an existing SVG icon to a single monochrome path with [Singlepath in your browser](https://litomore.github.io/singlepath/) or its [CLI](https://github.com/LitoMore/singlepath/blob/main/references/cli.md). Choose the Simple Icons profile (`--profile simple-icons` in the CLI). Compare the result with the original at icon size to spot details lost when colors merge. If you use the [Singlepath agent skill](https://github.com/LitoMore/singlepath/blob/main/SKILL.md) to review the results, follow our [AI Usage Policy](#ai-usage-policy).
+To preview your SVG as a single monochrome path, open it in [Singlepath](https://litomore.github.io/singlepath/) and select the Simple Icons profile. Compare the result with the original at 24px. If merging shapes hides a detail, try Cutout or Gap.
+
+For AI-assisted conversion, use the [`simple-icons-icon-convert` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-icon-convert/SKILL.md) to prepare an existing SVG with Singlepath and [check the resulting icon](#5-check-the-icon). Follow our [AI Usage Policy](#ai-usage-policy).
 
 If you have any problems or questions while creating the SVG, check out [the GitHub Discussions]. You may find an answer to your question there or you can ask your question if you did not find an answer.
 
