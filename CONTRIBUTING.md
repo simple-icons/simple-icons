@@ -290,6 +290,8 @@ The final icon should:
 - Not contain extraneous attributes.
   - This includes: `width`, `height`, `fill`, `stroke`, `clip`, `font`, etc.
 
+If you use an AI assistant, you can use the [`simple-icons-icon-review` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-icon-review/SKILL.md) to compare your local SVG with the brand's official logo and check for differences in shape, size, and centering. Always verify the results yourself and follow our [AI Usage Policy](#ai-usage-policy).
+
 Here is the svg for the Adobe Photoshop icon as an example:
 
 ```svg
@@ -361,6 +363,8 @@ Here is the object of a fictional brand as an example:
 You can use `npm run add-icon-data` to add metadata via a CLI prompt.
 
 Make sure the icon is added in alphabetical order. If you're in doubt, you can always run `npm run ourlint` - this will tell you if any of the JSON data is in the wrong order.
+
+You can also use the [`simple-icons-icon-review` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-icon-review/SKILL.md) to verify the icon's metadata, including the source URL and brand color.
 
 #### Optional Data
 
