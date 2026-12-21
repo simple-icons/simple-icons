@@ -24,6 +24,9 @@ Over 3400 SVG icons for popular brands. See them all on one page at <a href="htt
 
 Icons can be downloaded as SVGs directly from [simpleicons.org](https://simpleicons.org) - simply click the download button of the icon you want, and the download will start automatically.
 
+> [!TIP]\
+> Want to use icons from other libraries alongside Simple Icons? Use [Simple Icons Standard](https://standard.simpleicons.org/) to convert them to the same single-path, 24 × 24 SVG format.
+
 ### CDN Usage
 
 Icons can be served from a CDN such as [jsDelivr](https://www.jsdelivr.com/package/npm/simple-icons) or [unpkg](https://app.unpkg.com/simple-icons). Simply use the `simple-icons` npm package and specify a version in the URL like the following:
