@@ -163,6 +163,29 @@ echo file_get_contents('path/to/package/icons/simpleicons.svg');
 
 See [simple-icons-font](https://github.com/simple-icons/simple-icons-font) to learn how to use our font distribution.
 
+## Simple Icons Standard
+
+[Simple Icons Standard](https://standard.simpleicons.org/) is a specification and toolkit for converting SVGs to the same single-path, 24 × 24 format we use at Simple Icons. This lets you render your own icons and Simple Icons with the same component.
+
+Try it in the [playground](https://standard.simpleicons.org/playground/) or use the [CLI](https://standard.simpleicons.org/integration/#cli), [Node.js API](https://standard.simpleicons.org/integration/#node) or [Vite plugin](https://standard.simpleicons.org/integration/#vite).
+
+### Vite Plugin <img src="https://cdn.simpleicons.org/vite/000/fff" alt="Vite" align=left width=24>
+
+Once you [set up the Vite plugin](https://standard.simpleicons.org/integration/#vite), add `?singlepath` to an SVG import to convert it without modifying the original file.
+
+```javascript
+// Import a single-path SVG string
+import svg from './camera.svg?singlepath';
+
+// Import just the path data, like siSimpleicons.path
+import path from './camera.svg?singlepath&path';
+
+// Import an array of paths, one for each region
+import areas from './camera.svg?singlepath&areas';
+```
+
+The `areas` option lets you recolor or animate individual parts of an icon. It [automatically orders the regions](https://standard.simpleicons.org/integration/#areas) clockwise for regular rings and in reading order for other layouts.
+
 ## Third-Party Extensions
 
 The below are known extensions to third-party tools.
