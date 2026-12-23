@@ -8,7 +8,7 @@ Over 3400 SVG icons for popular brands. See them all on one page at <a href="htt
 <p align="center">
 <a href="https://simpleicons.org"><img src="https://img.shields.io/badge/dynamic/json?color=informational&label=icons&prefix=%20&logo=simpleicons&query=%24.length&url=https%3A%2F%2Fraw.githubusercontent.com%2Fsimple-icons%2Fsimple-icons%2Fdevelop%2Fdata%2Fsimple-icons.json" alt="Number of icons currently in the library"/></a>
 <a href="https://www.npmjs.com/package/simple-icons"><img src="https://img.shields.io/npm/v/simple-icons.svg?logo=npm" alt="NPM version"/></a>
-<a href="https://packagist.org/packages/simple-icons/simple-icons"><img src="https://img.shields.io/packagist/v/simple-icons/simple-icons?logo=packagist&logoColor=white" alt="Build status"/></a>
+<a href="https://packagist.org/packages/simple-icons/simple-icons"><img src="https://img.shields.io/packagist/v/simple-icons/simple-icons?logo=packagist&logoColor=white" alt="Packagist version"/></a>
 <br/>
 <a href="https://github.com/simple-icons/simple-icons/actions?query=workflow%3AVerify+branch%3Adevelop"><img src="https://img.shields.io/github/actions/workflow/status/simple-icons/simple-icons/verify.yml?branch=develop&logo=github&label=tests" alt="Build status"/></a>
 <a href="https://discord.gg/vUXFa7t5xJ"><img src="https://img.shields.io/discord/1142044630909726760?logo=discord&logoColor=white&label=discord" alt="Number of users active in our Discord server"/></a>
@@ -162,6 +162,29 @@ echo file_get_contents('path/to/package/icons/simpleicons.svg');
 ### Font Usage
 
 See [simple-icons-font](https://github.com/simple-icons/simple-icons-font) to learn how to use our font distribution.
+
+## Simple Icons Standard
+
+[Simple Icons Standard](https://standard.simpleicons.org/) is a specification and toolkit for converting SVGs to the same single-path, 24 × 24 format we use at Simple Icons. This lets you render your own icons and Simple Icons with the same component.
+
+Try it in the [playground](https://standard.simpleicons.org/playground/) or use the [CLI](https://standard.simpleicons.org/integration/#cli), [Node.js API](https://standard.simpleicons.org/integration/#node) or [Vite plugin](https://standard.simpleicons.org/integration/#vite).
+
+### Vite Plugin <img src="https://cdn.simpleicons.org/vite/000/fff" alt="Vite" align=left width=24>
+
+Once you [set up the Vite plugin](https://standard.simpleicons.org/integration/#vite), add `?singlepath` to an SVG import to convert it without modifying the original file.
+
+```javascript
+// Import a single-path SVG string
+import svg from './camera.svg?singlepath';
+
+// Import just the path data, like siSimpleicons.path
+import path from './camera.svg?singlepath&path';
+
+// Import an array of paths, one for each region
+import areas from './camera.svg?singlepath&areas';
+```
+
+The `areas` option lets you recolor or animate individual parts of an icon. It [automatically orders the regions](https://standard.simpleicons.org/integration/#areas) clockwise for regular rings and in reading order for other layouts.
 
 ## Third-Party Extensions
 
