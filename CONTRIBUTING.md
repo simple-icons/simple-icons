@@ -133,6 +133,14 @@ If all else fails, though, feel free to make a good case for the popularity of t
 > [!NOTE]\
 > All metrics & cut-offs above are subject to ongoing review and potential change. These current metrics were devised in order to no longer rely on GitHub stars as an indication of a project's popularity. But, for projects that only exist on GitHub, we do still need some way of assessing their popularity so, until we can come up with a better way to do so, we have kept stars for the time being but will not be putting as much weight on them as in the past. If you know of a better way of assessing the popularity of a GitHub project then please create an issue for discussion.
 
+### Checking Brand Permissions
+
+Before requesting, adding, or updating an icon, search the brand's official website or repository for its terms of service, trademark guidelines, and any license covering the logo. Check whether Simple Icons can include, modify, and redistribute the logo.
+
+If you can't find applicable terms or the terms are unclear, describe which sources you checked and what remains uncertain in your issue or pull request.
+
+If you use an AI assistant, verify its findings against the official sources. For help finding and assessing the applicable terms, use the [`simple-icons-tos-review` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-tos-review/SKILL.md).
+
 ### Opening an Issue
 
 When submitting a request for a new or updated icon include helpful information such as:
@@ -143,6 +151,8 @@ When submitting a request for a new or updated icon include helpful information 
 
 - **Issue Body:** Links to official sources for the brand's icon and colors (e.g. media kits, brand guidelines, SVG files, etc.)
 
+- **Terms of Service:** Link to the relevant section or paragraph where possible.
+
 If you have an affiliation to the brand you are requesting that allows you to speak on their behalf then please disclose that in your issue as it can help speed up our research process.
 
 Don't submit multiple requests in one issue. If you want to request multiple icons, please create a separate issue for each one.
@@ -151,6 +161,8 @@ Don't submit multiple requests in one issue. If you want to request multiple ico
 
 > [!NOTE]\
 > If you decide to add an icon without requesting it first, the requirements above still apply.
+
+Review the [brand's permissions](#checking-brand-permissions) before preparing your pull request, even if the linked issue provides no terms.
 
 ### 1. Identify Official Logos and Colors
 
@@ -211,6 +223,10 @@ Using your preferred tool you should:
 1. Export the icon as an SVG.
 
 Some icons can't be easily converted to a monochromatic version due to colour changes, shadows, or other effects. For such cases, the addition of gaps is the recommended approach, with a preferred width of 0.5px. In some situations, a different gap may be required, but that will be determined on a per-case basis.
+
+To preview your SVG as a single monochrome path, open it in [Singlepath](https://litomore.github.io/singlepath/) and select the Simple Icons profile. Compare the result with the original at 24px. If merging shapes hides a detail, try Cutout or Gap.
+
+For AI-assisted conversion, use the [`simple-icons-icon-convert` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-icon-convert/SKILL.md) to prepare an existing SVG with Singlepath and [check the resulting icon](#5-check-the-icon). Follow our [AI Usage Policy](#ai-usage-policy).
 
 If you have any problems or questions while creating the SVG, check out [the GitHub Discussions]. You may find an answer to your question there or you can ask your question if you did not find an answer.
 
@@ -273,6 +289,8 @@ The final icon should:
   - This includes: `circle`, `ellipse`, `rect`, `polygon`, `line`, `g`, etc.
 - Not contain extraneous attributes.
   - This includes: `width`, `height`, `fill`, `stroke`, `clip`, `font`, etc.
+
+If you use an AI assistant, you can use the [`simple-icons-icon-review` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-icon-review/SKILL.md) to compare your local SVG with the brand's official logo and check for differences in shape, size, and centering. Always verify the results yourself and follow our [AI Usage Policy](#ai-usage-policy).
 
 Here is the svg for the Adobe Photoshop icon as an example:
 
@@ -345,6 +363,8 @@ Here is the object of a fictional brand as an example:
 You can use `npm run add-icon-data` to add metadata via a CLI prompt.
 
 Make sure the icon is added in alphabetical order. If you're in doubt, you can always run `npm run ourlint` - this will tell you if any of the JSON data is in the wrong order.
+
+You can also use the [`simple-icons-icon-review` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-icon-review/SKILL.md) to verify the icon's metadata, including the source URL and brand color.
 
 #### Optional Data
 
@@ -473,6 +493,8 @@ Old names may be retained indefinitely, but can be removed at any time, ideally 
 ### 8. Create a Pull Request
 
 Once you've completed the previous steps, create a pull request to merge your edits into the _develop_ branch. You can run `npm run lint` to check if there are any issues you still need to address.
+
+In the **Terms of Service link** field, link to the relevant section or paragraph where possible.
 
 If you have an affiliation to the brand you are contributing that allows you to speak on their behalf then please disclose that in your pull request as it can help speed up our research and review processes.
 

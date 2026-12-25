@@ -34,6 +34,8 @@ jobs:
     permissions:
       contents: read
       id-token: write # for OIDC authentication
+    outputs:
+      version: ${{ steps.get-version.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -109,42 +111,53 @@ jobs:
           DISCORD_RELEASES_ROLE_ID: ${{ secrets.DISCORD_RELEASES_ROLE_ID }}
           DISCORD_RELEASES_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASES_WEBHOOK_URL }}
         continue-on-error: true
-  font:
-    name: Trigger simple-icons-font release
-    needs: npm
+  check-npm:
+    name: Check npm availability
+    needs: [npm, github]
+    # The environment's wait timer delays this check while npm scans the release.
+    environment: npm-availability
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Verify the latest npm version
+        env:
+          EXPECTED_VERSION: ${{ needs.npm.outputs.version }}
+        run: |
+          latest=$(npm view simple-icons@latest version --prefer-online --registry=https://registry.npmjs.org)
+          if [ "$latest" != "$EXPECTED_VERSION" ]; then
+            echo "::error::Expected simple-icons@$EXPECTED_VERSION, but npm latest is $latest."
+            exit 1
+          fi
+  downstream:
+    name: Trigger ${{ matrix.repository }}
+    needs: check-npm
     runs-on: ubuntu-latest
     permissions:
-      actions: write
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        repository:
+          [simple-icons-font, simple-icons-website-rs, simpleicons.org]
     steps:
       - uses: actions/create-github-app-token@v3
         id: app-token
         with:
           client-id: ${{ secrets.BOT_CLIENT_ID }}
           private-key: ${{ secrets.BOT_PRIVATE_KEY }}
-          repositories: 'simple-icons-font'
-      - name: Trigger simple-icons-font release
-        run: |
-          curl -X POST \
-            -H "Authorization: Bearer ${{ steps.app-token.outputs.token }}" \
-            -d '{"ref":"develop"}' \
-            https://api.github.com/repos/simple-icons/simple-icons-font/actions/workflows/auto-release.yml/dispatches
-  # The current simpleicons.org website is maintained at https://github.com/LitoMore/simpleicons.org.
-  website:
-    name: Trigger legacy simple-icons-website-rs deployment
-    needs: npm
+          repositories: ${{ matrix.repository }}
+      - name: Dispatch the receiver's default branch
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: simple-icons/${{ matrix.repository }}
+        run: gh workflow run auto-release.yml
+  cdn:
+    name: Trigger simple-icons-cdn
+    needs: check-npm
     runs-on: ubuntu-latest
-    permissions:
-      actions: write
+    permissions: {}
     steps:
-      - uses: actions/create-github-app-token@v3
-        id: app-token
-        with:
-          client-id: ${{ secrets.BOT_CLIENT_ID }}
-          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
-          repositories: 'simple-icons-website-rs'
-      - name: Trigger legacy simple-icons-website-rs deployment
-        run: |
-          curl -X POST \
-            -H "Authorization: Bearer ${{ steps.app-token.outputs.token }}" \
-            -d '{"ref":"master"}' \
-            https://api.github.com/repos/simple-icons/simple-icons-website-rs/actions/workflows/auto-release.yml/dispatches
+      - name: Dispatch the CDN release workflow
+        env:
+          GH_TOKEN: ${{ secrets.SIMPLE_ICONS_CDN_AUTO_RELEASE_TOKEN }}
+        run: gh workflow run auto-release.yml --repo LitoMore/simple-icons-cdn --ref main
