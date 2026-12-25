@@ -1,9 +1,6 @@
 <!--
 Before opening your pull request, have a quick look at our contribution guidelines:
 https://github.com/simple-icons/simple-icons/blob/develop/CONTRIBUTING.md
-
-Consider adding a preview image of your submission using:
-https://simpleicons.org/preview
 -->
 
 **Issue:** closes #
@@ -39,3 +36,5 @@ Anything relevant, for example:
   - Did you use AI tools?
   - etc.
 -->
+
+(Optional) [Generate a preview image](https://simpleicons.org/preview) of the icon and attach it here to help reviewers.
