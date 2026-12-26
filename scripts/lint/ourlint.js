@@ -1,11 +1,12 @@
 #!/usr/bin/env node
+// @ts-check
 /**
  * @file
  * Linters for the package that can't easily be implemented in the existing ones.
  */
 
 /**
- * @typedef {import("../../sdk.mjs").IconData} IconData
+ * @typedef {import("../../types.js").IconData} IconData
  * @typedef {import("../../types.js").CustomLicense} CustomLicense
  */
 
@@ -17,8 +18,18 @@ import {
 	getIconSlug,
 	getIconsDataString,
 	normalizeNewlines,
+	titleToSlug,
 } from '../../sdk.mjs';
-import {getSpdxLicenseIds, sortIconsCompare} from '../utils.js';
+import {
+	fileExists,
+	formatIconData,
+	getLabelerLabels,
+	getLabels,
+	getSpdxLicenseIds,
+	sortIconsCompare,
+} from '../utils.js';
+
+const iconsDirectory = path.resolve(import.meta.dirname, '..', '..', 'icons');
 
 /**
  * Contains our tests so they can be isolated from each other.
@@ -83,15 +94,21 @@ const TESTS = {
 			);
 			const before = expectedOrder[foundIndex - 1];
 			const after = expectedOrder[foundIndex + 1];
-			if (before) return `should be after ${format(before)}`;
-			if (after) return `should be before ${format(after)}`;
+			if (before) {
+				return `should be after ${format(before)}`;
+			}
+
+			if (after) {
+				return `should be before ${format(after)}`;
+			}
+
 			return 'not found';
 		};
 
 		// eslint-disable-next-line unicorn/no-array-reduce, unicorn/no-array-callback-reference
 		const invalids = icons.reduce(collector, []);
 		if (invalids.length > 0) {
-			const expectedOrder = [...icons].sort(sortIconsCompare);
+			const expectedOrder = icons.toSorted(sortIconsCompare);
 
 			return `Some icons aren't in alphabetical order:
 ${invalids.map((icon) => `${format(icon)} ${findPositon(expectedOrder, icon)}`).join('\n')}`;
@@ -110,7 +127,7 @@ ${invalids.map((icon) => `${format(icon)} ${findPositon(expectedOrder, icon)}`).
 	},
 
 	/* Check redundant trailing slash in URL */
-	checkUrl(icons) {
+	checkUrls(icons) {
 		/**
 		 * Check if an URL has a redundant trailing slash.
 		 * @param {URL} $url URL instance.
@@ -155,7 +172,7 @@ ${invalids.map((icon) => `${format(icon)} ${findPositon(expectedOrder, icon)}`).
 		 * Regex to match a permalink GitHub URL for a file.
 		 */
 		const permalinkGitHubRegex =
-			/^https:\/\/github\.com\/[^/]+\/[^/]+\/(blob\/[a-f\d]{40}\/\S+)|(tree\/[a-f\d]{40}(\/\S+)?)|(((issues)|(pull)|(discussions))\/\d+#((issuecomment)|(discussioncomment))-\d+)|(wiki\/\S+\/[a-f\d]{40})$/;
+			/^https:\/\/github\.com\/[^\/]+\/[^\/]+\/(blob\/[a-f\d]{40}\/\S+)|(tree\/[a-f\d]{40}(\/\S+)?)|(((issues)|(pull)|(discussions))\/\d+#((issue)|(issuecomment)|(discussioncomment))-\d+)|(wiki\/\S+\/[a-f\d]{40})$/v;
 
 		/**
 		 * URLs excluded from the GitHub URL check as are used by GitHub brands.
@@ -184,15 +201,8 @@ ${invalids.map((icon) => `${format(icon)} ${findPositon(expectedOrder, icon)}`).
 				allUrlFields.push([false, icon.guidelines]);
 			}
 
-			if (icon.license !== undefined && Object.hasOwn(icon.license, 'url')) {
-				allUrlFields.push([
-					false,
-					// TODO: `hasOwn` is not currently supported by TS.
-					// See https://github.com/microsoft/TypeScript/issues/44253
-					/** @type {string} */
-					// @ts-ignore
-					icon.license.url,
-				]);
+			if (icon.license !== undefined && 'url' in icon.license) {
+				allUrlFields.push([false, icon.license.url]);
 			}
 		}
 
@@ -202,6 +212,10 @@ ${invalids.map((icon) => `${format(icon)} ${findPositon(expectedOrder, icon)}`).
 
 			if (hasRedundantTrailingSlash($url, url)) {
 				invalidUrls.push(fakeDiff(url, $url.origin));
+			}
+
+			if (isGitHubUserAttachmentUrl($url)) {
+				continue;
 			}
 
 			if (isStaticWikimediaAssetUrl($url)) {
@@ -218,7 +232,6 @@ ${invalids.map((icon) => `${format(icon)} ${findPositon(expectedOrder, icon)}`).
 			if (
 				isSourceUrl &&
 				isGitHubUrl($url) &&
-				!isGitHubUserAttachmentUrl &&
 				!isPermalinkGitHubFileUrl(url) &&
 				!gitHubExcludedUrls.has(url)
 			) {
@@ -238,14 +251,14 @@ ${invalids.map((icon) => `${format(icon)} ${findPositon(expectedOrder, icon)}`).
 	async checkLicense(icons) {
 		const spdxLicenseIds = new Set(await getSpdxLicenseIds());
 		const badLicenses = [];
-		for (const {title, slug, license} of icons) {
+		for (const icon of icons) {
 			if (
-				license &&
-				license.type !== 'custom' &&
-				!spdxLicenseIds.has(license.type)
+				icon.license &&
+				icon.license.type !== 'custom' &&
+				!spdxLicenseIds.has(icon.license.type)
 			) {
 				badLicenses.push(
-					`${title} (${getIconSlug({title, slug})}) has not a valid SPDX license.`,
+					`${icon.title} (${getIconSlug(icon)}) has not a valid SPDX license.`,
 				);
 			}
 		}
@@ -257,41 +270,217 @@ ${invalids.map((icon) => `${format(icon)} ${findPositon(expectedOrder, icon)}`).
 
 	/* Ensure that fields are sorted in the same way for all icons */
 	fieldsSorted(icons) {
-		const expectedOrder = [
-			'title',
-			'slug',
-			'hex',
-			'source',
-			'guidelines',
-			'license',
-			'aliases',
-		];
+		const formatted = formatIconData(icons);
+		const previous = JSON.stringify(icons, null, '\t');
+		const sorted = JSON.stringify(formatted, null, '\t');
+		if (previous !== sorted) {
+			const diff = fakeDiff(previous, sorted);
+			return `Fields are not sorted in the same way for all icons:\n\n${diff}`;
+		}
+	},
+
+	/* Ensure that aliases constraints are enforced. */
+	checkAliases(icons) {
+		const errors = [];
+
+		for (const icon of icons) {
+			// Old aliases must be different from the title
+			const oldAliases = icon.aliases?.old || [];
+			for (const oldAlias of oldAliases) {
+				if (oldAlias === icon.title) {
+					errors.push(
+						`Icon "${icon.title}" has an alias "old" that is the same as its title.` +
+							' Please remove the alias or change the title.',
+					);
+				}
+			}
+
+			// AKA aliases must be different from the title
+			const akaAliases = icon.aliases?.aka || [];
+			for (const akaAlias of akaAliases) {
+				if (akaAlias === icon.title) {
+					errors.push(
+						`Icon "${icon.title}" has an alias "aka" that is the same as its title.` +
+							' Please remove the alias or change the title.',
+					);
+				}
+			}
+
+			// Duplicate aliases titles must be different from the title
+			const duplicateAliases = icon.aliases?.dup || [];
+			for (const {title: duplicateAliasTitle} of duplicateAliases) {
+				if (duplicateAliasTitle === icon.title) {
+					errors.push(
+						`Icon "${icon.title}" has a duplicate alias "${duplicateAliasTitle}" that is the same as its title.` +
+							' Please remove the alias or change the title.',
+					);
+				}
+			}
+
+			// Duplicate aliases must be different from each other
+			// based on the title of each one.
+			const duplicateAliasesTitles = duplicateAliases.map(
+				(duplicateAlias) => duplicateAlias.title,
+			);
+			const uniqueDuplicateAliasesTitles = new Set(duplicateAliasesTitles);
+			if (uniqueDuplicateAliasesTitles.size !== duplicateAliasesTitles.length) {
+				errors.push(
+					`Icon "${icon.title}" has duplicate aliases with the same title.` +
+						' Please ensure that all duplicate aliases have unique titles.',
+				);
+			}
+
+			// Localized aliases must be different from the title
+			const locAliases = icon.aliases?.loc || {};
+			for (const [lang, locAlias] of Object.entries(locAliases)) {
+				if (locAlias === icon.title) {
+					errors.push(
+						`Icon "${icon.title}" has a localized alias "${lang}" that is the same as its title.` +
+							' Please remove the alias or change the title.',
+					);
+				}
+			}
+		}
+
+		return errors.join('\n') || undefined;
+	},
+
+	/* Ensure that titles constraints are enforced. */
+	checkTitles(icons) {
+		const titles = new Set();
+		const duplicateTitles = [];
+		for (const icon of icons) {
+			const {title, slug} = icon;
+
+			// Titles of icons that do not have slug must be unique.
+			if (slug === undefined) {
+				if (titles.has(title)) {
+					duplicateTitles.push(title);
+				} else {
+					titles.add(title);
+				}
+			}
+		}
 
 		const errors = [];
+		if (duplicateTitles.length > 0) {
+			const message =
+				`Found duplicate title for icons that do not have slug: ${duplicateTitles.join(', ')}.` +
+				`\nPlease, ensure that all titles are unique or these icons have proper slugs.`;
+			errors.push(message);
+		}
+
+		return errors.join('\n') || undefined;
+	},
+
+	/* Ensure that slugs constraints are enforced. */
+	async checkSlugs(icons) {
+		const errors = [];
+
+		const inferredSlugs = new Map();
 		for (const icon of icons) {
-			const fields = Object.keys(icon);
-			const previousFields = [...fields];
-			fields.sort(
-				(a, b) => expectedOrder.indexOf(a) - expectedOrder.indexOf(b),
-			);
-			const previousFieldsString = JSON.stringify(previousFields);
-			const fieldsString = JSON.stringify(fields);
-			if (previousFieldsString !== fieldsString) {
-				const subject = icon.slug ? `${icon.title} (${icon.slug})` : icon.title;
+			const inferred = titleToSlug(icon.title);
+			if (!inferredSlugs.has(inferred)) {
+				inferredSlugs.set(inferred, []);
+			}
+
+			inferredSlugs.get(inferred).push(icon.title);
+		}
+
+		const fileChecks = [];
+		const customSlugs = new Map();
+
+		for (const icon of icons) {
+			const {slug, title} = icon;
+
+			if (slug === undefined) {
+				continue;
+			}
+
+			// Custom slugs must be necessary. If a title is converted to a slug
+			// and it is the same as the slug, then it is not necessary.
+			if (titleToSlug(title) === slug) {
 				errors.push(
-					`${subject} fields are not sorted.` +
-						` Found ${previousFieldsString.replaceAll(',', ', ')},` +
-						` but expected ${fieldsString.replaceAll(',', ', ')}`,
+					`Icon "${title}" has a slug "${slug}" that is the same as the slug inferred from its title.` +
+						' Please, remove the slug.',
+				);
+				continue;
+			}
+
+			// Custom slugs must be normalized with almost the same rules that
+			// are used for slugs inferred from titles. We allow underscores in
+			// custom slugs to ensure that they are unique.
+			const normalizedSlug = titleToSlug(slug);
+			const slugWithoutUnderscores = slug.replaceAll('_', '');
+			if (normalizedSlug !== slugWithoutUnderscores) {
+				errors.push(
+					`Icon "${title}" has a slug "${slug}" that is not normalized according to the rules used for titles.` +
+						` Please, rewrite as "${normalizedSlug}" or use another slug.`,
+				);
+				continue;
+			}
+
+			const iconFilePath = path.resolve(iconsDirectory, `${slug}.svg`);
+			fileChecks.push({title, slug, path: iconFilePath});
+
+			// Custom slugs must be unique.
+			if (customSlugs.has(slug)) {
+				errors.push(
+					`Icon "${title}" has a slug "${slug}" that is not unique.` +
+						` It is already used by "${customSlugs.get(slug)}". Please, ensure that all slugs are unique.`,
+				);
+			} else {
+				customSlugs.set(slug, title);
+			}
+
+			// Custom slugs must be different from slugs inferred from titles.
+			if (inferredSlugs.has(slug)) {
+				const conflictingTitles = inferredSlugs
+					.get(slug)
+					.filter((/** @type {string} */ t) => t !== title);
+				for (const conflictingTitle of conflictingTitles) {
+					errors.push(
+						`Icon "${title}" has a slug "${slug}" that is the same as the slug inferred from the title of the icon "${conflictingTitle}".` +
+							' Please, ensure that all slugs are unique.',
+					);
+				}
+			}
+		}
+
+		// Icons with custom slugs must have the corresponding icon file.
+		const fileExistsResults = await Promise.all(
+			fileChecks.map((check) => fileExists(check.path)),
+		);
+
+		for (const [i, {title, slug}] of fileChecks.entries()) {
+			if (!fileExistsResults[i]) {
+				errors.push(
+					`Icon "${title}" has a slug "${slug}" but the corresponding icon file "icons/${slug}.svg" does not exist.` +
+						' Please, create the icon file or remove the slug.',
 				);
 			}
 		}
 
-		if (errors.length > 0) {
-			return (
-				'Wrong order of fields in _data/simple-icons.json icons:\n' +
-				`- ${errors.join('\n- ')}`
-			);
+		return errors.join('\n') || undefined;
+	},
+
+	/* Check that labels usage is synchronized across the project. */
+	async checkLabelsSync() {
+		const errors = [];
+
+		// All labels in .github/labeler.yml should be present in .github/labels.yml
+		const labels = await getLabels();
+		const labelerLabels = await getLabelerLabels();
+
+		for (const label of labelerLabels) {
+			if (!labels.has(label)) {
+				errors.push(
+					`Label "${label}" is present in '.github/labeler.yml' but missing in '.github/labels.yml'. Please, synchronize both files.`,
+				);
+			}
 		}
+
+		return errors.join('\n');
 	},
 };
 
@@ -307,6 +496,9 @@ const errors = (
 	.filter(Boolean);
 
 if (errors.length > 0) {
-	for (const error of errors) console.error(`\u001B[31m${error}\u001B[0m`);
+	for (const error of errors) {
+		console.error(`\u001B[31m${error}\u001B[0m`);
+	}
+
 	process.exit(1);
 }
