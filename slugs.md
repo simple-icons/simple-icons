@@ -2740,12 +2740,14 @@ update the script at 'scripts/release/update-slugs-table.js'.
 | `Simple Analytics` | `simpleanalytics` |
 | `Simple Icons` | `simpleicons` |
 | `Simple Icons CDN` | `simpleiconscdn` |
+| `Simple Icons Standard` | `simpleiconsstandard` |
 | `SimpleLocalize` | `simplelocalize` |
 | `SimpleLogin` | `simplelogin` |
 | `Simplenote` | `simplenote` |
 | `SimpleX` | `simplex` |
 | `Sina Weibo` | `sinaweibo` |
 | `Singapore Airlines` | `singaporeairlines` |
+| `Singlepath` | `singlepath` |
 | `SingleStore` | `singlestore` |
 | `Sitecore` | `sitecore` |
 | `SitePoint` | `sitepoint` |
