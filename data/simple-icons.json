@@ -265,6 +265,20 @@
 		"source": "https://github.com/AdAway/adaway.github.io/blob/afbe891b58ab5d0207a98a4a2fac410a55710914/assets/img/logo.svg"
 	},
 	{
+		"title": "ADBC",
+		"hex": "000000",
+		"source": "https://arrow.apache.org/adbc/current/visual_identity.html",
+		"guidelines": "https://www.apache.org/foundation/marks",
+		"license": {
+			"type": "Apache-2.0"
+		},
+		"aliases": {
+			"aka": [
+				"Arrow Database Connectivity"
+			]
+		}
+	},
+	{
 		"title": "AdBlock",
 		"hex": "F40D12",
 		"source": "https://getadblock.com"
