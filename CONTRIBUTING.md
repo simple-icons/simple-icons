@@ -224,6 +224,10 @@ Using your preferred tool you should:
 
 Some icons can't be easily converted to a monochromatic version due to colour changes, shadows, or other effects. For such cases, the addition of gaps is the recommended approach, with a preferred width of 0.5px. In some situations, a different gap may be required, but that will be determined on a per-case basis.
 
+To preview your SVG as a single monochrome path, open it in [Singlepath](https://litomore.github.io/singlepath/) and select the Simple Icons profile. Compare the result with the original at 24px. If merging shapes hides a detail, try Cutout or Gap.
+
+For AI-assisted conversion, use the [`simple-icons-icon-convert` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-icon-convert/SKILL.md) to prepare an existing SVG with Singlepath and [check the resulting icon](#5-check-the-icon). Follow our [AI Usage Policy](#ai-usage-policy).
+
 If you have any problems or questions while creating the SVG, check out [the GitHub Discussions]. You may find an answer to your question there or you can ask your question if you did not find an answer.
 
 [the GitHub Discussions]: https://github.com/simple-icons/simple-icons/discussions/categories/help-with-svgs
@@ -285,6 +289,8 @@ The final icon should:
   - This includes: `circle`, `ellipse`, `rect`, `polygon`, `line`, `g`, etc.
 - Not contain extraneous attributes.
   - This includes: `width`, `height`, `fill`, `stroke`, `clip`, `font`, etc.
+
+If you use an AI assistant, you can use the [`simple-icons-icon-review` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-icon-review/SKILL.md) to compare your local SVG with the brand's official logo and check for differences in shape, size, and centering. Always verify the results yourself and follow our [AI Usage Policy](#ai-usage-policy).
 
 Here is the svg for the Adobe Photoshop icon as an example:
 
@@ -357,6 +363,8 @@ Here is the object of a fictional brand as an example:
 You can use `npm run add-icon-data` to add metadata via a CLI prompt.
 
 Make sure the icon is added in alphabetical order. If you're in doubt, you can always run `npm run ourlint` - this will tell you if any of the JSON data is in the wrong order.
+
+You can also use the [`simple-icons-icon-review` skill](https://github.com/simple-icons/skills/blob/main/skills/simple-icons-icon-review/SKILL.md) to verify the icon's metadata, including the source URL and brand color.
 
 #### Optional Data
 
