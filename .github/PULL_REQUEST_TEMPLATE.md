@@ -25,6 +25,7 @@ As part of the checklist below, you acknowledge you have reviewed the terms of s
 - [ ] I updated the JSON data in `data/simple-icons.json`
 - [ ] I optimized the icon with SVGO or SVGOMG
 - [ ] The SVG `viewbox` is `0 0 24 24`
+- [ ] I attached a [preview image](https://simpleicons.org/preview) of the icon to the PR description
 
 ### Description
 
@@ -36,5 +37,3 @@ Anything relevant, for example:
   - Did you use AI tools?
   - etc.
 -->
-
-(Optional) [Generate a preview image](https://simpleicons.org/preview) of the icon and attach it here to help reviewers.
