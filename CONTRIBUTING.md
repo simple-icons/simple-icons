@@ -496,6 +496,8 @@ Once you've completed the previous steps, create a pull request to merge your ed
 
 In the **Terms of Service link** field, link to the relevant section or paragraph where possible.
 
+If you add or update an icon, you must attach a [preview image](https://simpleicons.org/preview) of the icon to your pull request description.
+
 If you have an affiliation to the brand you are contributing that allows you to speak on their behalf then please disclose that in your pull request as it can help speed up our research and review processes.
 
 Don't submit multiple icon additions or updates in one pull request. If you want to add or update multiple icons, please create a separate pull request for each one.

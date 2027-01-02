@@ -1,9 +1,6 @@
 <!--
 Before opening your pull request, have a quick look at our contribution guidelines:
 https://github.com/simple-icons/simple-icons/blob/develop/CONTRIBUTING.md
-
-Consider adding a preview image of your submission using:
-https://simpleicons.org/preview
 -->
 
 **Issue:** closes #
@@ -28,6 +25,7 @@ As part of the checklist below, you acknowledge you have reviewed the terms of s
 - [ ] I updated the JSON data in `data/simple-icons.json`
 - [ ] I optimized the icon with SVGO or SVGOMG
 - [ ] The SVG `viewbox` is `0 0 24 24`
+- [ ] I attached a [preview image](https://simpleicons.org/preview) of the icon to the PR description
 
 ### Description
 
